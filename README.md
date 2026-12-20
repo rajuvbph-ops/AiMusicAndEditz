@@ -1,22 +1,29 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# AI Music and Editz — Android Studio starter project
 
-# Run and deploy your AI Studio app
+## Open
+1. Download and unzip `AiMusicAndEditz-AndroidStudio.zip`.
+2. In Android Studio choose **Open** and select the unzipped `AiMusicAndEditz` folder.
+3. Let Gradle sync. Use JDK 17 and Android SDK 35.
+4. Run on an Android device or emulator (Android 8.0+).
 
-This contains everything you need to run your app locally.
+## Included now
+- Jetpack Compose dark-themed app shell with Home, Music and Edit Studio tabs.
+- Android document picker for selecting local audio, photos and videos.
+- Media3 ExoPlayer playback for a selected local audio file.
+- Starter project input UI for raw media and a reference video.
 
-View your app in AI Studio: https://ai.studio/apps/4b4924ac-87d2-449b-ba9c-105f9ac6c7c7
+## Important limitations
+This is a runnable starter foundation, not the finished AI product. It does not yet:
+- connect to a licensed commercial streaming catalog;
+- show live trending/Reels audio charts;
+- understand a reference video with AI;
+- automatically arrange footage, apply effects, or export a finished edit.
 
-## Run Locally
+Those features need provider/API credentials, licensing and additional backend/model work. Do not put private API keys in the Android app. Use a backend for secrets. A music provider must explicitly permit playback in your app; metadata/search access does not grant streaming rights.
 
-**Prerequisites:**  [Android Studio](https://developer.android.com/studio)
-
-
-1. Open Android Studio
-2. Select **Open** and choose the directory containing this project
-3. Allow Android Studio to fix any incompatibilities as it imports the project.
-4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in that file to your Gemini API key (see `.env.example` for an example)
-5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
-6. Run the app on an emulator or physical device
-7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
+## Suggested next build stages
+1. Add a backend and a licensed music provider (OAuth, catalog search, playback entitlements).
+2. Add trend data from permitted chart/social APIs.
+3. Upload reference and source media to a secure processing service with user consent.
+4. Implement reference analysis and editable timeline generation.
+5. Render with Media3 Transformer and provide export/share.
