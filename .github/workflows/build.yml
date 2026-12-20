@@ -1,0 +1,28 @@
+name: Build Android APK
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Unzip project
+        run: |
+          ARCHIVE=$(ls *.bin *.zip 2>/dev/null | head -n 1)
+          unzip -q "$ARCHIVE" -d project_src
+          PROJ_DIR=$(dirname $(find project_src -name "gradlew" | head -n 1))
+          echo "PROJ_DIR=$PROJ_DIR" >> $GITHUB_ENV
+      - name: Build Debug APK
+        run: |
+          cd "$PROJ_DIR"
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AiMusicAndEditz-APK
+          path: "**/app/build/outputs/apk/debug/app-debug.apk"
+          
