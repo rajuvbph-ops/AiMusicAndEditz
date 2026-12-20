@@ -15,9 +15,10 @@ jobs:
           unzip -q "$ARCHIVE" -d project_src
           PROJ_DIR=$(dirname $(find project_src -name "gradlew" | head -n 1))
           echo "PROJ_DIR=$PROJ_DIR" >> $GITHUB_ENV
-      - name: Build Debug APK
+      - name: Generate debug keystore & Build APK
         run: |
           cd "$PROJ_DIR"
+          keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           chmod +x gradlew
           ./gradlew assembleDebug
       - name: Upload APK
